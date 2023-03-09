@@ -1,7 +1,7 @@
 # ***Taller Sistemas Operativos***
 ## ***Punto 1***
 
-### 1.Buscar
+#### 1.Buscar
 Se buscan los archivos en la carpeta *.sh y se guarda el resultado en el archivo *AlgoTotal.txt* y también se muestra.
 
 ```bash
@@ -16,7 +16,7 @@ Algo.sh
 Algo2.sh
 Test.sh
 ```
-### 2.Crear
+#### 2.Crear
 
 Se crea una lista de archivos separados por Enter, guardados en *entrada.in* luego lee el archivo, los lista en la carpeta *file_salida* y lista los archivos creados y guarda en *salida_out.txt* y luego se imprimen los archivos creados.
 La ruta del path depende de donde se tiene el archivo *entrada.in*
@@ -55,7 +55,7 @@ Archivo3@.txt
 -----------------------------------------------------------------
 
 ```
-### 3.Eliminar
+#### 3.Eliminar
 
 Lee el archivo *entrada.in* se utiliza el patrón [1-2] todos los archivos que tengan este rango de números se borrarán del folder *file_salida*, luego se lista la carpeta *file_salida* y se guarda el resultado en *salida_out2.txt* y se imprime su contenido.
 
@@ -104,7 +104,7 @@ Archivo4.txt
 ---------------------------------------------------
 ```
 
-### 4.Renombrar
+#### 4.Renombrar
 
 Del listado anterior se cambia el nombre agregándoles al final -mv.txt, se imprimen con los nuevos nombres.
 ```bash
