@@ -194,7 +194,7 @@ Verifique la variable [ preserve_hostname:  true ] en el archivo /etc/cloud/clou
 ----------------------------- Fin del Script ------------------------------------------
 Press [Enter] key to continue...
 ```
-Cuando se escoge la opción de 2, comienza a mostrar la lista de las particiones actuales que tiene el disco.
+Cuando se escoge la opción de <2>, comienza a mostrar la lista de las particiones actuales que tiene el disco.
 ```bash
 Enter your choice [1-8] 2
 ------------------------------------------------------------------------------------------------------
@@ -297,7 +297,7 @@ Device       Start      End  Sectors  Size Type
 /dev/xvda15  10240   227327   217088  106M EFI System
 
 ```
-Para ejecutar la opción 3 y hacer el cambio de IP, le mostrará las interfaces actuales que tiene y sus IP, sus máscaras, con el fin de que puede ver los datos antes de configurar las direcciones.
+Para ejecutar la opción <3> y hacer el cambio de IP, le mostrará las interfaces actuales que tiene y sus IP, sus máscaras, con el fin de que puede ver los datos antes de configurar las direcciones.
 
 ```bash 
 
@@ -360,94 +360,56 @@ Si ejecuta *n* aparecerá lo siguiente:
 Press [Enter] key to continue...
 
 ``` 
-Para confirmar el cambio de IP ejecute *ifconfig* y en eth0 verá: 
+Para confirmar el cambio de IP ejecute *ifconfig* y en *eth0* verá: 
 
 ```bash
 
 inet 172.31.82.149  netmask 255.255.240.0  broadcast 172.31.95.255
 
 ```
+Cuando selecciona la opción <4> podrá editar en la tabla del host.
 
 ```bash
-        4)
-        echo "--------------------------------------------------------------------------------------------------------------------------"
-        echo "A continuacion podra editar en la tabla los host que necesite añadir"
-        echo "--------------------------------------------------------------------------------------------------------------------------"
-        echo "Cuando abra el archivo debera insertar al final  la IP y el nombre de la siguiente namera : [<192.168.137.30 k8s-master>] "
-        echo "--------------------------------------------------------------------------------------------------------------------------"
-        echo -e "Para guadar los cambios debes <Ctrl + X> luego <Y> y <Enter>"
-        echo "--------------------------------------------------------------------------------------------------------------------------"
-        read -p "Press [Enter] key to continue..." readEnterKey
-        sudo nano /etc/hosts
-        echo "-------------------------------------------- Fin del Script --------------------------------------------------------------"
-        read -p "Press [Enter] key to continue..." readEnterKey
-        ;;
+
+Enter your choice [1-8] : 4
+--------------------------------------------------------------------------------------------------------------------------
+A continuacion podra editar en la tabla los host que necesite añadir
+--------------------------------------------------------------------------------------------------------------------------
+Cuando abra el archivo debera insertar al final  la IP y el nombre de la siguiente namera : [<192.168.137.30 k8s-master>] 
+--------------------------------------------------------------------------------------------------------------------------
+Para guadar los cambios debes <Ctrl + X> luego <Y> y <Enter>
+--------------------------------------------------------------------------------------------------------------------------
+Press [Enter] key to continue...
+
 ```
+Con la opción <5> aparecerá una lista de opciones de Firewall que le permitirá habilitar puertos, podrá ver el estado y demás, para cada una de las opciones se muestra un ejemplo cuando se ejecuta.
+En primer lugar se ejecuta *sudo apt install vsftpd* por si la máquina no lo tiene.
 
 ```bash 
-        5)
-        InsFW=$(sudo apt install vsftpd)
-        #sudo service vsftpd status
-        echo "-------------------------------------------------------"
-        echo "Si desea habilitar el Firewall escriba : FW1"
-        echo "-------------------------------------------------------"
-        echo "Si desea ver el estado del Firewall escriba : FW2"
-        echo "-------------------------------------------------------"
-        echo "Si desea habilitar puerto TCP escriba : FW3"
-        echo "-------------------------------------------------------"
-        echo "Si desea habilitar puerto UDP : FW4"
-        echo "-------------------------------------------------------"
-        echo "Si desea habilitar rango puerto TCP escriba : FW5"
-        echo "-------------------------------------------------------"
-        echo "Si desea habilitar rango puerto UDP escriba : FW6"
-        echo "-------------------------------------------------------"
-        echo "Si desea probar netstat escriba : FW7"
-        echo "-------------------------------------------------------"
-        echo "Si desea probar con curl escriba : FW8"
-        echo "-------------------------------------------------------"
-        read -p "Digite la interfaz : " F
+
+-------------------------------------------------------
+Si desea habilitar el Firewall escriba : FW1
+-------------------------------------------------------
+Si desea ver el estado del Firewall escriba : FW2
+-------------------------------------------------------
+Si desea habilitar puerto TCP escriba : FW3
+-------------------------------------------------------
+Si desea habilitar puerto UDP : FW4
+-------------------------------------------------------
+Si desea habilitar rango puerto TCP escriba : FW5
+-------------------------------------------------------
+Si desea habilitar rango puerto UDP escriba : FW6
+-------------------------------------------------------
+Si desea probar netstat escriba : FW7
+-------------------------------------------------------
+Si desea probar con curl escriba : FW8
+-------------------------------------------------------
+Digite la interfaz : FW1
+Digite la interfaz : FW5
+Digite el rango de puertos TCP EJ: [<30000 32767>] : 30000 31000
+
+----------------------------- Fin del Script ------------------------------------------
         
-        if [ "$F" == "FW1" ]; then
-            sudo ufw enable
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$F" == "FW2" ]; then
-            sudo ufw status
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        
-        if [ "$F" == "FW3" ]; then
-            read -p "Digite el puerto EJ: [<22>] : " PTCP
-            sudo ufw allow $PTCP/tcp
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$F" == "FW4" ]; then
-            read -p "Digite el puerto EJ: [<22>] : " PUDP
-            sudo ufw allow $PUDP/udp
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$F" == "FW5" ]; then
-            read -p "Digite el rango de puertos TCP EJ: [<30000 32767>] : " PTCP1 PTCP2
-            sudo ufw allow $PTCP1:$PTCP2/tcp
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$F" == "FW6" ]; then
-            read -p "Digite el rango de puertos UDP EJ: [<30000 32767>] : " PUDP1 PUDP2
-            sudo ufw allow $PUDP1:$PUDP2/udp
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$F" == "FW7" ]; then
-            read -p "Digite el puerto [<22>]: " P2
-            netstat -an | grep $P2
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$F" == "FW8" ]; then
-            read -p "Digite la IP y el puerto [<127.168.24.3 22>] : " IP1 P3
-            curl -v telnet://$IP1:$P3
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        echo "----------------------------- Fin del Script ------------------------------------------"
-        ;;
 ```
 
 ```bash
