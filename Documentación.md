@@ -138,125 +138,236 @@ Los archivos que quedaron en la salida_out3 son:
 -------------------------------------------------------
 ```
 
-## Punto 2
+## ***Punto 2***
+Se crea la shell del Menú.
+
+Para ejecutarla debe ejecutar *./Menu_2.sh*
+```bash
+~/Desktop/Repositorios/DevOps_Talleres (Semillero)$ ./Menu_2.sh
+
+```
+Aparecerá el Menú y deberá escribir el número de la opción qué sea elegir y darle Enter.
 
 ```bash
-#!/bin/bash
-while :
-do
-    # Limpiar pantalla
-        clear    
-    # Limpieza de variables        
-        unset choice
-    # display menu
-        echo "- --------------------------------- -"
-        echo "-  Server Name: [$(hostname)]       -"
-        echo "- --------------------------------- -"
-        echo "-  1.Cambiar nombre Servidor       -"
-        echo "- --------------------------------- -"       
-        echo "-  2.Cambiar Particion Discos       -"               
-        echo "- --------------------------------- -"
-        echo "-  3.Cambiar IP Servidor            -"               
-        echo "- --------------------------------- -"
-        echo "-  4.Cambiar tabla de Host          -"               
-        echo "- --------------------------------- -"
-        echo "-  5.Agregar Permisos de Firewall   -"               
-        echo "- --------------------------------- -"
-        echo "-  6.Editar DNS Server              -"               
-        echo "- --------------------------------- -"
-        echo "-  7.Configurar proxy               -"
-        echo "- --------------------------------- -"
-        echo "-  8.Instalacion de docker          -"
-        echo "- --------------------------------- -"     
-        echo "-  E. Exit                          -"        
-        echo "- --------------------------------- -"
-        
-    # get input from the user         
-        read -p "Enter your choice [1-8] " choice
+- --------------------------------- -
+-  Server Name: [Caro]              -
+- --------------------------------- -
+-  1.Cambiar nombre Servidor        -
+- --------------------------------- -
+-  2.Cambiar Particion Discos       -
+- --------------------------------- -
+-  3.Cambiar IP Servidor            -
+- --------------------------------- -
+-  4.Cambiar tabla de Host          -
+- --------------------------------- -
+-  5.Agregar Permisos de Firewall   -
+- --------------------------------- -
+-  6.Editar DNS Server              -
+- --------------------------------- -
+-  7.Configurar proxy               -
+- --------------------------------- -
+-  8.Instalacion de docker          -
+- --------------------------------- -
+-  E. Exit                          -
+- --------------------------------- -
+Enter your choice [1-8]
+
 ```
 
-```bash
-    # get input from the user         
-        case $choice in       
-        1)  
-        echo -e "\n----------------------------------------------------------------------------------------"
-        echo "   Nombre Server Actual                :[$(hostname)] "
-        read -p ">> Digite el nuevo Hostname EJ: [<NOMBRE>] : " hostname1
-        echo -e "\n----------------------------------------------------------------------------------------"
-        sudo hostnamectl set-hostname $hostname1
-        echo "Verifique la variable [ preserve_hostname:  true ] en el archivo /etc/cloud/cloud.cfg   "
-        
-        echo "--------------------------------------------------------------------------------------"
-        preser=$(grep preserve_hostname /etc/cloud/cloud.cfg)
-        #echo ">> Resultado /etc/cloud/cloud.cfg: [ >> $preser << ]"
-        echo ">> Nombre Server Actual: [$(hostname)] "
-        echo "----------------------------- Fin del Script ------------------------------------------"
-        read -p "Press [Enter] key to continue..." readEnterKey
-        ;;
-```
+Cuando se ejecute la opción <1> aparecerá el nombre actual del servidor y deberá escribir el Nombre de Host que desea y darle Enter. 
 
 ```bash
-        2)  
-        echo "------------------------------------------------------------------------------------------------------"
-        echo "|Se listan las particiones del disco, con el fin que pueda evidenciar la particion que desea realizar |"
-        echo "------------------------------------------------------------------------------------------------------"
-        read -p "Press [Enter] key to continue..." readEnterKey
-        sudo fdisk -l
-        read -p "Inserte el nombre del disco que desea particionar EJ: [</dev/xvda>] " Disk
-        read -p "Desea realizar la particion del disco \"$Disk\" (y/n)? " answer
-        if [[ $answer =~ ^[Yy]$ ]]; then
-            echo "------------------------------------------------------------------------------------------------------"
-            echo "paso 1: Debe darle la opcion <n> para añadir la nueva particion"
-            echo "------------------------------------------------------------------------------------------------------"
-            echo "paso 2: Debe seleccionar el numero de la particion que va a realizar"
-            echo "------------------------------------------------------------------------------------------------------"
-            echo "paso 3: Debe escoger el primer sector"
-            echo "------------------------------------------------------------------------------------------------------"
-            echo "paso 4: Debe escoger el ultimo sector"
-            echo "------------------------------------------------------------------------------------------------------"
-            echo "paso 5: Debe escoger el espacio del disco"
-            echo "------------------------------------------------------------------------------------------------------"
-            echo "paso 3: Debe insetar <q> si desea salir y no guardar y <w> si desea aplicar la partición permanente"
-            echo "------------------------------------------------------------------------------------------------------"
-            sudo fdisk $Disk
-        fi
-        if [[ $answer != ^[Yy]$ ]]
-          then
-            echo "----------------------"
-            echo "Cambios no aplicados"
-            echo "----------------------"
-        fi
-        echo "----------------------------- Fin del Script ------------------------------------------"
-        ;; 
+----------------------------------------------------------------------------------------
+   Nombre Server Actual                :[Caro]
+>> Digite el nuevo Hostname EJ: [<NOMBRE>] : Vargas
+
+----------------------------------------------------------------------------------------
 ```
+Luego te verifica el nombre que quedo registrado para el Hostname.
+
+```bash
+----------------------------------------------------------------------------------------
+Verifique la variable [ preserve_hostname:  true ] en el archivo /etc/cloud/cloud.cfg
+--------------------------------------------------------------------------------------
+>> Nombre Server Actual: [Vargas]
+
+----------------------------- Fin del Script ------------------------------------------
+Press [Enter] key to continue...
+```
+Cuando se escoge la opción de 2, comienza a mostrar la lista de las particiones actuales que tiene el disco.
+```bash
+Enter your choice [1-8] 2
+------------------------------------------------------------------------------------------------------
+|Se listan las particiones del disco, con el fin que pueda evidenciar la particion que desea realizar |
+------------------------------------------------------------------------------------------------------
+Press [Enter] key to continue...
+
+Disk /dev/loop0: 24.4 MiB, 25571328 bytes, 49944 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop1: 55.62 MiB, 58310656 bytes, 113888 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/xvda: 8 GiB, 8589934592 bytes, 16777216 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: FC1215BA-C631-4EA9-80E5-5ECEF993EF84
+
+Device       Start      End  Sectors  Size Type
+/dev/xvda1  227328 16777182 16549855  7.9G Linux filesystem
+/dev/xvda14   2048    10239     8192    4M BIOS boot
+/dev/xvda15  10240   227327   217088  106M EFI System
+
+Partition table entries are not in disk order.
+
+```
+En seguida te pide que insertes el nombre de la zona que deseas particionar y como ejemplo pone */dev/xvda* y luego te pregunta si está seguro de realizar la partición en esa zona, si es así deberá escribir *y* de lo contrario deberá escribir *n*.
+
+Si escoge *n* le aparecerá : 
+
+```bash
+ ----------------------
+ Cambios no aplicados
+ ----------------------
+ ----------------------------- Fin del Script ------------------------------------------
+```
+De lo contrario : 
+
+```bash
+
+Inserte el nombre del disco que desea particionar EJ: [</dev/xvda>] /dev/xvda
+Desea realizar la particion del disco "/dev/xvda" (y/n)? y
+
+```
+Después de escoger *y* aparecerá una serie de pasos para continuar con la partición, si desea otra opción en el paso 1, puede escribir m y recibirá un menú de opciones diferentes a la partición, pero si desea realizar la partición deberá escribir *n*, en cada paso a medida que se va ejecutando va mostrando un ejemplo de como deberá colocar los datos solicitados.
+
+```bash
+------------------------------------------------------------------------------------------------------
+paso 1: Debe darle la opción <n> para añadir la nueva partición
+------------------------------------------------------------------------------------------------------
+paso 2: Debe seleccionar el numero de la partición que va a realizar
+------------------------------------------------------------------------------------------------------
+paso 3: Debe escoger el primer sector
+------------------------------------------------------------------------------------------------------
+paso 4: Debe escoger el ultimo sector
+------------------------------------------------------------------------------------------------------
+paso 5: Debe escoger el espacio del disco
+------------------------------------------------------------------------------------------------------
+paso 3: Debe insertar <q> si desea salir y no guardar y <w> si desea aplicar la partición permanente
+------------------------------------------------------------------------------------------------------
+
+Welcome to fdisk (util-linux 2.34).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+```
+Con cada paso deberá darle *Enter* para guardar el dato, el número de partición muestra las disponibles y luego deberá escoger los tamaños que quiere en la partición, si se arrepiente deberá dar *q* en el paso final pero si esta seguro y sea guardar los cambios escriba *w*.  
+
+```bash
+Command (m for help): n
+
+Partition number (2-13,16-128, default 2): 2
+
+First sector (34-2047): 34
+
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (34-2047, default 2047): +10
+
+
+Created a new partition 2 of type 'Linux filesystem' and of size 5.5 KiB.
+
+Command (m for help): w
+   
+```
+Con *sudo fdisk -l* podrá comprobar la partición:
+
+```bash
+
+Device       Start      End  Sectors  Size Type
+/dev/xvda1  227328 16777182 16549855  7.9G Linux filesystem
+/dev/xvda2      34       44       11  5.5K Linux filesystem
+/dev/xvda14   2048    10239     8192    4M BIOS boot
+/dev/xvda15  10240   227327   217088  106M EFI System
+
+```
+Para ejecutar la opción 3 y hacer el cambio de IP, le mostrará las interfaces actuales que tiene y sus IP, sus máscaras, con el fin de que puede ver los datos antes de configurar las direcciones.
 
 ```bash 
-        3)
-        echo "A continuacion vera las interfaces, la ip actual, etc.."
-        echo "________________________________________________________________________________________"
-        ifconfig
-        echo "----------------------------------------------------------------------------------------"
-        read -p "Digite el nombre de la interfaz EJ: [<eth0>]: " Interfaz
-        read -p "Digite la nueva IP sin espacios, separada por puntos EJ: [<127.31.82.148>] : " IP
-        read -p "Digite la mascara sin espacios, separada por puntos EJ: [<255.255.240.0>] : " Mask
-        echo "La configuracion es :" "[IP: \"$IP\"]" "[Interfaz: \"$Interfaz\"]" "[Mascara: \"$Mask\"]" 
-         echo "----------------------------------------------------------------------------------------"
-        read -p "Desea aplicar los cambios de red (y/n)? " answer
-        if [[ $answer =~ ^[Yy]$ ]]
-          then
-            sudo ifconfig $Interfaz $IP $Mask
-        fi
-          
-        if [[ $answer != ^[Yy]$ ]]
-          then
-            echo "----------------------------------------------------------------------------------------"
-            echo "Cambios no aplicados"
-            echo "----------------------------------------------------------------------------------------"
-        fi
-        echo "---------------------------------- Fin del Script ------------------------------------------"
-        read -p "Press [Enter] key to continue..." readEnterKey
-        ;;
+
+Enter your choice [1-8] : 3
+A continuacion vera las interfaces, la ip actual, etc..
+________________________________________________________________________________________
+br-7554421c2ced: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 172.18.0.1  netmask 255.255.0.0  broadcast 172.18.255.255
+        inet6 fe80::42:5eff:febf:4e6a  prefixlen 64  scopeid 0x20<link>
+        ether 02:42:5e:bf:4e:6a  txqueuelen 0  (Ethernet)
+        RX packets 33  bytes 2120 (2.1 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 30  bytes 3138 (3.1 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+docker0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
+        inet6 fe80::42:4cff:fe62:ea89  prefixlen 64  scopeid 0x20<link>
+        ether 02:42:4c:62:ea:89  txqueuelen 0  (Ethernet)
+        RX packets 2511  bytes 167890 (167.8 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 5152  bytes 120032246 (120.0 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 9001
+        inet 172.31.82.148  netmask 255.255.240.0  broadcast 172.31.95.255
+        inet6 fe80::1089:e9ff:fe98:2379  prefixlen 64  scopeid 0x20<link>
+        ether 12:89:e9:98:23:79  txqueuelen 1000  (Ethernet)
+        RX packets 131592  bytes 185952305 (185.9 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 10861  bytes 1404799 (1.4 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+
+----------------------------------------------------------------------------------------
 ```
+Le pedirá que dijite la interfaz, como se ve arriba existe la eth0, y luego la nueva dirección IP y su respectiva máscara, al final le mostrará los datos ingresados y le pedirá confirmación para continuar.
+```bash
+----------------------------------------------------------------------------------------
+Digite el nombre de la interfaz EJ: [<eth0>]: eth0
+Digite la nueva IP sin espacios, separada por puntos EJ: [<127.31.82.148>] : 127.31.82.149
+Digite la mascara sin espacios, separada por puntos EJ: [<255.255.240.0>] : 255.255.240.0
+La configuracion es : [IP: "127.31.82.149"] [Interfaz: "eth0"] [Mascara: "255.255.240.0"]
+----------------------------------------------------------------------------------------
+Desea aplicar los cambios de red (y/n)? y
+---------------------------------- Fin del Script ------------------------------------------
+Press [Enter] key to continue...
+
+```
+
+Si ejecuta *n* aparecerá lo siguiente: 
+
+
+```bash
+----------------------------------------------------------------------------------------
+   Cambios no aplicados
+----------------------------------------------------------------------------------------
+
+---------------------------------- Fin del Script ------------------------------------------
+Press [Enter] key to continue...
+
+``` 
+Para confirmar el cambio de IP ejecute *ifconfig* y en eth0 verá: 
+
+```bash
+
+inet 172.31.82.149  netmask 255.255.240.0  broadcast 172.31.95.255
+
+```
+
 ```bash
         4)
         echo "--------------------------------------------------------------------------------------------------------------------------"
