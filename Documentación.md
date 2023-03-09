@@ -154,7 +154,7 @@ Aparecerá el Menú y deberá escribir el número de la opción qué sea elegir 
 - --------------------------------- -
 -  1.Cambiar nombre Servidor        -
 - --------------------------------- -
--  2.Cambiar Particion Discos       -
+-  2.Cambiar Partición Discos       -
 - --------------------------------- -
 -  3.Cambiar IP Servidor            -
 - --------------------------------- -
@@ -173,6 +173,7 @@ Aparecerá el Menú y deberá escribir el número de la opción qué sea elegir 
 Enter your choice [1-8]
 
 ```
+#### 1. *Cambiar nombre Servidor*
 
 Cuando se ejecute la opción <1> aparecerá el nombre actual del servidor y deberá escribir el Nombre de Host que desea y darle Enter. 
 
@@ -194,6 +195,8 @@ Verifique la variable [ preserve_hostname:  true ] en el archivo /etc/cloud/clou
 ----------------------------- Fin del Script ------------------------------------------
 Press [Enter] key to continue...
 ```
+#### 2. *Cambiar Partición Discos*
+
 Cuando se escoge la opción de <2>, comienza a mostrar la lista de las particiones actuales que tiene el disco.
 ```bash
 Enter your choice [1-8] 2
@@ -297,6 +300,8 @@ Device       Start      End  Sectors  Size Type
 /dev/xvda15  10240   227327   217088  106M EFI System
 
 ```
+#### 3. *Cambiar IP Servidor*
+
 Para ejecutar la opción <3> y hacer el cambio de IP, le mostrará las interfaces actuales que tiene y sus IP, sus máscaras, con el fin de que puede ver los datos antes de configurar las direcciones.
 
 ```bash 
@@ -367,6 +372,8 @@ Para confirmar el cambio de IP ejecute *ifconfig* y en *eth0* verá:
 inet 172.31.82.149  netmask 255.255.240.0  broadcast 172.31.95.255
 
 ```
+
+#### 4. *Cambiar tabla de Host*
 Cuando selecciona la opción <4> podrá editar en la tabla del host.
 
 ```bash
@@ -382,8 +389,11 @@ Para guadar los cambios debes <Ctrl + X> luego <Y> y <Enter>
 Press [Enter] key to continue...
 
 ```
+
+#### 5. *Agregar Permisos de Firewall*
+
 Con la opción <5> aparecerá una lista de opciones de Firewall que le permitirá habilitar puertos, podrá ver el estado y demás, para cada una de las opciones se muestra un ejemplo cuando se ejecuta.
-En primer lugar se ejecuta *sudo apt install vsftpd* por si la máquina no lo tiene.
+En primer lugar se ejecuta automáticamente *sudo apt install vsftpd* por si la máquina no lo tiene.
 
 ```bash 
 
@@ -404,151 +414,96 @@ Si desea probar netstat escriba : FW7
 -------------------------------------------------------
 Si desea probar con curl escriba : FW8
 -------------------------------------------------------
-Digite la interfaz : FW1
+
 Digite la interfaz : FW5
+
 Digite el rango de puertos TCP EJ: [<30000 32767>] : 30000 31000
 
 ----------------------------- Fin del Script ------------------------------------------
         
 ```
+#### 6. *Editar DNS Server*
+
+Al ejecutar la opción <6> se le listarán seis opciones en las cuales podrás activar, parar, conocer el estado, restaurar o editar el DNS, en la última opción te llevará a *nano /etc/resolv.conf* donde podrás editar, el resto de opciones de ejecutaran automáticamente después de ejecutar la opción.
 
 ```bash
-        6)
-        Ins=$(sudo apt install resolvconf)
-        echo "-------------------------------------------------------"
-        echo "Si desea activar el DNS escriba : D1"
-        echo "-------------------------------------------------------"
-        echo "Si desea parar el DNS escriba : D2"
-        echo "-------------------------------------------------------"
-        echo "Si desea conocer el estado del DNS escriba : D3"
-        echo "-------------------------------------------------------"
-        echo "Si desea restaurar el DNS escriba : D4"
-        echo "-------------------------------------------------------"
-        echo "Si desea editar el DNS escriba EJ: [<nameserver 8.8.4.4>] : D5"
-        echo "-------------------------------------------------------"
-        
-        read -p "Digite la interfaz : " D
-        
-        if [ "$D" == "D1" ]; then
-            sudo service resolvconf start
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$D" == "D2" ]; then
-            sudo service resolvconf stop
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$D" == "D3" ]; then
-            Sta=$(sudo service resolvconf status)
-            echo $Sta
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$D" == "D4" ]; then
-            sudo service resolvconf restart
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if [ "$D" == "D5" ]; then
-            sudo nano /etc/resolv.conf
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        if ["$D"!="D1"] || ["$D"!="D2"] || ["$D"!="D3"] || ["$D"!="D4"] || ["$D"!="D5"]; then
-            echo "no es una opción aceptable"
-            read -p "Press [Enter] key to continue..." readEnterKey
-        fi
-        read -p "Press [Enter] key to continue..." readEnterKey
-        echo "----------------------------- Fin del Script ------------------------------------------"
-        ;;
+
+-------------------------------------------------------
+Si desea activar el DNS escriba : D1
+-------------------------------------------------------
+Si desea parar el DNS escriba : D2
+-------------------------------------------------------
+Si desea conocer el estado del DNS escriba : D3
+-------------------------------------------------------
+Si desea restaurar el DNS escriba : D4
+-------------------------------------------------------
+Si desea editar el DNS escriba EJ: [<nameserver 8.8.4.4>] : D5
+-------------------------------------------------------
+Digite la opción :  D5
+    
+```
+Si escribe una opción diferente a las que se presentan ahí aparecerá: 
+
+```bash
+Error: Invalid option...
+----------------------------- Fin del Script -----------------------------------------
+Press [Enter] key to continue...
+
 ```
 
+#### 7. *Configurar proxy*
+Cuando desee ejecutar la opción <7> podrá modificar la tabla del proxy, en el archivo *nano .bashrc* se creó una sección en la parte infererior identificada por *## CONFIGURACION DEL PROXY ##* lo cuál indica que después de este comentario se encontrarán las variables *HTTP_PROXY*, *HTTPS_PROXY*, *FTP_PROXY*, *NO_PROXY* y al frente de ellas podrá escribir los parámetros como se muestran en el ejemplo.
+
 ```bash
-        7)
-        echo "A continuacion podra modificar la tabla de proxy"
-        echo "Ubique la seccion ## CONFIGURACION DEL PROXY ## e inserte los parametros solicitados"
-        
-        echo "- --------------------------------- ---------"
-        echo " Ejemplo:                                    "
-        echo "- --------------------------------- ---------"
-        echo "-  1. HTTP_PROXY="10..236.50.83:8080"        "
-        echo "- --------------------------------- ---------"       
-        echo "-  2. HTTPS_PROXY=" 10..236.50.83:8080 "      "               
-        echo "- --------------------------------- ---------"
-        echo "-  3. FTP_PROXY=" 10..236.50.83:8080 "       -"               
-        echo "- --------------------------------- ---------"
-        echo "-  4. NO_PROXY="localhost, 127.0.0.1, "      -"               
-        echo "- --------------------------------- ---------"
-        
-        echo -e "Para guadar los cambios debes <Ctrl + X> luego <Y> y <Enter>"
-        read -p "Press [Enter] key to continue..." readEnterKey
-        cd /home/ubuntu ; sudo nano .bashrc
-        echo "----------------------------- Fin del Script ------------------------------------------"
-        ;;
+Enter your choice [1-8] : 7
+A continuacion podra modificar la tabla de proxy
+Ubique la seccion ## CONFIGURACION DEL PROXY ## e inserte los parametros solicitados
+- --------------------------------- ---------
+ Ejemplo:
+- --------------------------------- ---------
+-  1. HTTP_PROXY=10..236.50.83:8080        
+- --------------------------------- ---------
+-  2. HTTPS_PROXY= 10..236.50.83:8080       
+- --------------------------------- ---------
+-  3. FTP_PROXY= 10..236.50.83:8080        -
+- --------------------------------- ---------
+-  4. NO_PROXY=localhost, 127.0.0.1,       -
+- --------------------------------- ---------
+Para guadar los cambios debes <Ctrl + X> luego <Y> y <Enter>
+Press [Enter] key to continue...        
+
+--------------------------------------------------------------------------------------
+####################### CONFIGURACION DE PROXY ######################
+        HTTP_PROXY=
+        HTTPS_PROXY=
+        FTP_PROXY=
+        NO_PROXY= 
+----------------------------- Fin del Script ------------------------------------------
+
 ```
+#### 8. *Instalación de Docker*
+
+Al ejecutar la opción <8> se realiza la instalación de Docker-ce, en primer lugar le pregunta si desea instalarlo, luego internamente hace la instalación de los prerrequisitos, muestra la versión que tiene el docker instalado, luego inicia docker con el sistema.
+Crea el usuario de Docker y agrega permisos de usuario de ubuntu al grupo de Docker, se crea el folder donde estarán las imágenes.
+Luego hace la instalación de Docker-compose y muestra la versión. 
 
 ```bash
-        8)
-        echo "-----------------------------------------------------------------------------"
-        echo "Instalar docker-compose"
-        echo "-----------------------------------------------------------------------------"
-        sudo apt-get update
-        sudo apt-get install curl
-        sudo apt-get install gnupg
-        sudo apt-get install ca-certificates
-        sudo apt-get install lsb-release
-        sudo apt-get install docker-compose-plugin
-        sudo docker-compose --version
-        read -p "Press [Enter] key to continue..." readEnterKey
-        
-        sudo apt-get update
-        read -p "Press [Enter] key to continue..." readEnterKey
-        sudo apt-get install docker.io
-        read -p "Press [Enter] key to continue..." readEnterKey
-        
-        sudo mkdir -p /etc/apt/keyrings 
-        curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-        
-        echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs)         stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-        sudo apt-get update
-        read -p "Press [Enter] key to continue..." readEnterKey
-        
+-----------------------------------------------------------------------------
+Inicia instalacion docker CE
+-----------------------------------------------------------------------------
+>> Paso 1: Desea Instalar Docker (y/n)? y
+-----------------------------------------------------------------------------
+Instalación Prerequisitios
+-----------------------------------------------------------------------------
 
-        echo "-----------------------------------------------------------------------------"
-        echo "Instalar docker ce"
-        echo "-----------------------------------------------------------------------------"
-        sudo apt-get install docker-ce  
-        sudo apt-get install docker-ce-cli
-        sudo apt-get install containerd.io
-        sudo apt-get install docker-compose
-        sudo apt-get install docker-compose-plugin
-        echo "-----------------------------------------------------------------------------"
-        echo "Verificar Version"
-        echo "-----------------------------------------------------------------------------"
-        docker --version
-        echo "-----------------------------------------------------------------------------"
-        echo "Iniciar docker con el sistema"
-        echo "-----------------------------------------------------------------------------"
-        sudo systemctl enable docker
-        sudo systemctl start docker
-        user=$(whoami)
-        sudo usermod -G docker $user
-        grep $user /etc/group
-        echo "-----------------------------------------------------------------------------"
-        echo "folder docker"
-        echo "-----------------------------------------------------------------------------"
-        folder=/Images
-        sudo mkdir -p $folder/$user
-        sudo mkdir -p $folder/$user/Data
-        sudo chown -R $user:$user $folder/$user
-        sudo chown -R $user:$user $folder/$user/Data
-        echo "----------------------------- Fin del Script ------------------------------------------"
-        ;;
-        E)                
-        echo "Gracias!"
-        exit 0
-        ;;
-        *)
-        echo "Error: Invalid option..."	
-        read -p "Press [Enter] key to continue..." readEnterKey
-        ;;
-        esac
-done
+        
+```
+Al ejecutar la opción *E* le aparecerá :
+```bash
+ Gracias!
+```
+Para finalizar, si ejecuta una opción que no se encuentra en el menú le aparecerá: 
+```bash
+Invalid option...	
 
 ```
