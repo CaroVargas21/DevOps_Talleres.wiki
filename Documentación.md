@@ -339,7 +339,7 @@ eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 9001
 
 ----------------------------------------------------------------------------------------
 ```
-Le pedirá que dijite la interfaz, como se ve arriba existe la eth0, y luego la nueva dirección IP y su respectiva máscara, al final le mostrará los datos ingresados y le pedirá confirmación para continuar.
+Le pedirá que digite la interfaz, como se ve arriba existe la eth0, y luego la nueva dirección IP y su respectiva máscara, al final le mostrará los datos ingresados y le pedirá confirmación para continuar.
 ```bash
 ----------------------------------------------------------------------------------------
 Digite el nombre de la interfaz EJ: [<eth0>]: eth0
@@ -484,8 +484,7 @@ Press [Enter] key to continue...
 #### 8. *Instalación de Docker*
 
 Al ejecutar la opción <8> se realiza la instalación de Docker-ce, en primer lugar le pregunta si desea instalarlo, luego internamente hace la instalación de los prerrequisitos, muestra la versión que tiene el docker instalado, luego inicia docker con el sistema.
-Crea el usuario de Docker y agrega permisos de usuario de ubuntu al grupo de Docker, se crea el folder donde estarán las imágenes.
-Luego hace la instalación de Docker-compose y muestra la versión. 
+
 
 ```bash
 -----------------------------------------------------------------------------
@@ -496,7 +495,60 @@ Inicia instalacion docker CE
 Instalación Prerequisitios
 -----------------------------------------------------------------------------
 
+-----------------------------------------------------------------------------
+Verificar Version"
+-----------------------------------------------------------------------------
+
         
+```
+Crea el usuario de Docker y agrega permisos de usuario de ubuntu al grupo de Docker, se crea el folder donde estarán las imágenes.
+Luego hace la instalación de Docker-compose y muestra la versión. 
+
+```bash
+-----------------------------------------------------------------------------
+Iniciar docker con el sistema
+-----------------------------------------------------------------------------
+               
+-----------------------------------------------------------------------------
+Crear usuario de Docker
+-----------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------
+Agregar permisos usuario ubunutu al grupo Docker
+-----------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------
+folder docker
+-----------------------------------------------------------------------------
+                    
+
+Press [Enter] key to continue..." 
+
+-----------------------------------------------------------------------------
+Inicia instalacion Docker Compose                                            
+-----------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------
+Verificar docker-compose
+-----------------------------------------------------------------------------
+Press [Enter] key to continue... 
+
+-----------------------------------------------------------------------------
+Fin instalación Docker                                                       
+-----------------------------------------------------------------------------
+Press [Enter] key to continue...
+
+```
+Si no desea la instalación escriba *n* y le aparecerá:
+
+```bash
+-----------------------------------------------------------------------------
+Sin Ajustes!!
+-----------------------------------------------------------------------------
+
+----------------- Fin del Script ----------------------------   
+Press [Enter] key to continue...
+
 ```
 Al ejecutar la opción *E* le aparecerá :
 ```bash
